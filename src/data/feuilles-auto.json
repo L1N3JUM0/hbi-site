@@ -59,7 +59,7 @@
 			"adversaire": "HANDBALL CLUB ORANGE 2",
 			"equipeSlug": "u11-mixtes",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-196084/rencontre-2716925/",
-			"derniereTentative": "2026-11-28T12:38:31.712Z",
+			"derniereTentative": "2026-11-29T01:54:31.223Z",
 			"code": "WAGWDPM",
 			"statut": "attente_score"
 		},
@@ -224,6 +224,17 @@
 			"statut": "importee",
 			"scoreVuLe": "2026-11-15T23:40:34.435Z"
 		},
+		"2996940": {
+			"date": "2026-11-28T15:00:00.000Z",
+			"competition": "CHAMPIONNAT U15 EXCELLENCE MASCULIN",
+			"adversaire": "EP MANOSQUE 04 HB",
+			"equipeSlug": "u15-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/championnat-u15-excellence-masculin-32450/poule-190653/rencontre-2635299/",
+			"derniereTentative": "2026-11-29T01:54:31.223Z",
+			"code": "WAGRINY",
+			"scoreVuLe": "2026-11-29T01:54:31.223Z",
+			"statut": "importee"
+		},
 		"3017764": {
 			"date": "2026-09-13T15:00:00.000Z",
 			"competition": "DIVISION 1 FEMININES",
@@ -284,6 +295,17 @@
 			"derniereTentative": "2026-11-15T17:17:07.160Z",
 			"code": "WAGYLBW",
 			"scoreVuLe": "2026-11-15T17:17:07.160Z",
+			"statut": "importee"
+		},
+		"3017792": {
+			"date": "2026-11-28T19:30:00.000Z",
+			"competition": "DIVISION 1 FEMININES",
+			"adversaire": "BOLLENE HANDBALL CLUB 1",
+			"equipeSlug": "seniors-feminines",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/division-1-feminines-32648/poule-192108/rencontre-2669841/",
+			"derniereTentative": "2026-11-29T01:54:31.223Z",
+			"code": "WAGTIBI",
+			"scoreVuLe": "2026-11-29T01:54:31.223Z",
 			"statut": "importee"
 		},
 		"3017851": {
@@ -445,6 +467,16 @@
 			"scoreVuLe": "2026-11-14T20:08:20.290Z",
 			"statut": "importee"
 		},
+		"3042011": {
+			"date": "2026-11-28T17:00:00.000Z",
+			"competition": "U18 MASCULIN INTER DEP",
+			"adversaire": "HANDBALL CLUB CAVAILLONNAIS",
+			"equipeSlug": "u18-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculin-inter-dep-33194/poule-196031/rencontre-2716475/",
+			"derniereTentative": "2026-11-29T01:54:31.223Z",
+			"code": "WAGWCYB",
+			"statut": "attente_score"
+		},
 		"3043197": {
 			"date": "2026-09-26T11:30:00.000Z",
 			"competition": "U17 FEMININES INTER DEP POULE 1",
@@ -581,6 +613,17 @@
 			"statut": "importee",
 			"scoreVuLe": "2026-11-15T17:17:07.160Z"
 		},
+		"3043394": {
+			"date": "2026-11-28T15:00:00.000Z",
+			"competition": "U15 FEMININES INTER DEP POULE 1",
+			"adversaire": "MIRAMAS HANDBALL OUEST PROVENCE",
+			"equipeSlug": "u15-feminines",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-feminines-inter-dep-poule-1-33207/poule-196377/rencontre-2720684/",
+			"derniereTentative": "2026-11-29T01:54:31.223Z",
+			"code": "WAGWJJD",
+			"scoreVuLe": "2026-11-29T01:54:31.223Z",
+			"statut": "importee"
+		},
 		"3044993": {
 			"date": "2026-10-17T17:30:00.000Z",
 			"competition": "COUPE DE FRANCE DEPARTEMENTALE FEMININE 2026-2027",
@@ -624,6 +667,17 @@
 			"code": "WAHAVNC",
 			"statut": "importee",
 			"scoreVuLe": "2026-11-19T12:23:33.023Z"
+		},
+		"3076621": {
+			"date": "2026-11-28T13:00:00.000Z",
+			"competition": "U13 MIXTE - CHAMPIONNATS - EXCELLENCE",
+			"adversaire": "OLYMPIQUE CLUB SORGUAIS",
+			"equipeSlug": "u13-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u13-mixte-32335/poule-199177/rencontre-2750759/",
+			"derniereTentative": "2026-11-29T01:54:31.223Z",
+			"code": "WAGYLHU",
+			"scoreVuLe": "2026-11-29T01:54:31.223Z",
+			"statut": "importee"
 		},
 		"3076713": {
 			"date": "2026-11-08T08:30:00.000Z",
