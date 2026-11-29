@@ -59,7 +59,7 @@
 			"adversaire": "HANDBALL CLUB ORANGE 2",
 			"equipeSlug": "u11-mixtes",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-196084/rencontre-2716925/",
-			"derniereTentative": "2026-11-29T15:13:50.830Z",
+			"derniereTentative": "2026-11-29T19:08:15.358Z",
 			"code": "WAGWDPM",
 			"statut": "attente_score"
 		},
@@ -434,6 +434,15 @@
 			"code": "WAHAOHS",
 			"statut": "importee"
 		},
+		"3017876": {
+			"date": "2026-11-29T16:00:00.000Z",
+			"competition": "DIVISION 1 MASCULINS",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/division-1-masculins-32649/poule-192119/rencontre-2670141/",
+			"derniereTentative": "2026-11-29T19:08:15.358Z",
+			"code": "WAGTIMW",
+			"scoreVuLe": "2026-11-29T19:08:15.358Z",
+			"statut": "importee"
+		},
 		"3042002": {
 			"date": "2026-10-10T16:00:00.000Z",
 			"competition": "U18 MASCULIN INTER DEP",
@@ -473,9 +482,9 @@
 			"adversaire": "HANDBALL CLUB CAVAILLONNAIS",
 			"equipeSlug": "u18-masculins",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculin-inter-dep-33194/poule-196031/rencontre-2716475/",
-			"derniereTentative": "2026-11-29T15:13:50.830Z",
+			"derniereTentative": "2026-11-29T19:08:15.358Z",
 			"code": "WAGWCYB",
-			"statut": "attente_score"
+			"statut": "importee"
 		},
 		"3043197": {
 			"date": "2026-09-26T11:30:00.000Z",
@@ -517,6 +526,17 @@
 			"derniereTentative": "2026-11-14T20:08:20.290Z",
 			"code": "WAHAXBG",
 			"scoreVuLe": "2026-11-14T20:08:20.290Z",
+			"statut": "importee"
+		},
+		"3043213": {
+			"date": "2026-11-29T14:00:00.000Z",
+			"competition": "U17 FEMININES INTER DEP POULE 1",
+			"adversaire": "HANDBALL CLUB VALREAS",
+			"equipeSlug": "u17-feminines",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u17-feminines-inter-dep-poule-1-33205/poule-196082/rencontre-2716867/",
+			"derniereTentative": "2026-11-29T19:08:15.358Z",
+			"code": "WAGWDNG",
+			"scoreVuLe": "2026-11-29T19:08:15.358Z",
 			"statut": "importee"
 		},
 		"3043253": {
