@@ -33,7 +33,8 @@ Priorités : 1) image/notoriété, 2) infos pratiques, 3) recrutement,
   concernant certains créneaux U15/U17 féminines. Ne pas l'indiquer sur le
   site sauf mention contextuelle explicite si le club le demande.
 - Réseaux : Facebook "Handball Islois", Instagram @handball.islois
-  (point, pas underscore), TikTok @hbi84800
+  (point, pas underscore) — URL https://www.instagram.com/handball.islois/,
+  TikTok @hbi84800
 - Contact : 06 26 62 15 44 / 6384006@sud.ffhandball.net
 - Domaine handballislois.fr : probablement non acheté/activé par le club.
   Ne pas le référencer comme site actuel sans confirmation.
@@ -91,5 +92,7 @@ WCAG AA, texte >= 16px, cibles tactiles >= 44px, navigation clavier.
 - Ne pas réintroduire d'espace licencié, de stats individuelles
   ou de galerie photo hébergée : décisions actées.
 - Ne jamais afficher le Gymnase Jean Garcin comme lieu officiel.
+- Ne jamais écrire handball_islois avec un tiret bas : le compte Instagram
+  est @handball.islois (avec un point).
 - Ne pas inventer de nouvelle palette : toujours partir de l'identité
   visuelle officielle décrite plus haut.
