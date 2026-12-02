@@ -564,7 +564,7 @@ collections:
   - name: "partenaires"
     label: "Partenaires"
     label_singular: "Partenaire"
-    description: "Les partenaires/sponsors affichés sur la page d'accueil."
+    description: "Les partenaires/sponsors du club : ils défilent dans le bandeau « Ils soutiennent le HBI » au-dessus du pied de page de toutes les pages, et sont listés sur la page /partenaires. Classés automatiquement par ordre alphabétique."
     folder: "src/content/partenaires"
     create: true
     delete: true
@@ -586,8 +586,22 @@ collections:
       - label: "Site web du partenaire"
         name: "url"
         widget: "string"
+        required: false
         pattern: ["^https?://.+", "L'adresse doit commencer par http:// ou https://"]
-        hint: "Le logo renverra vers cette adresse. Exemple : https://exemple.com"
+        hint: "Facultatif (beaucoup de partenaires locaux n'en ont pas). Le logo renverra vers cette adresse. Exemple : https://exemple.com"
+
+      - label: "Post Instagram du club"
+        name: "lienInstagram"
+        widget: "string"
+        required: false
+        pattern: ["^https?://.+", "L'adresse doit commencer par http:// ou https://"]
+        hint: "Facultatif : le post du club qui présente ce partenaire (https://www.instagram.com/p/…). Le logo y renvoie quand il n'y a pas de site web."
+
+      - label: "Partenaire actif"
+        name: "actif"
+        widget: "boolean"
+        default: true
+        hint: "Décochez pour masquer le partenaire sans le supprimer, par exemple en fin de saison"
 
       - label: "Description courte"
         name: "description"

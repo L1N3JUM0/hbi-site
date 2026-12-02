@@ -257,9 +257,12 @@ const articles = defineCollection({
 });
 
 /**
- * Un partenaire/sponsor du club, affiché sur la homepage. Un fichier par
- * partenaire, comme les autres collections -- prêt pour un futur back-office
- * Sveltia CMS.
+ * Un partenaire/sponsor du club, affiché dans le bandeau défilant du pied de
+ * page (toutes les pages) et sur /partenaires. Un fichier par partenaire,
+ * comme les autres collections. L'ordre d'affichage est alphabétique sur
+ * `nom` (calculé à l'affichage) : volontairement PAS de champ `ordre`
+ * numérique, source d'erreurs déjà constatée sur les photos (voir
+ * `photosAccueil`).
  */
 const partenaires = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./src/content/partenaires" }),
@@ -267,8 +270,15 @@ const partenaires = defineCollection({
 		z.object({
 			nom: z.string(),
 			logo: safeImage(image),
-			/** Site du partenaire -- le logo y renvoie en lien externe. */
-			url: z.string().url(),
+			/** Site du partenaire -- le logo y renvoie en lien externe. La
+			 * plupart des partenaires locaux n'en ont pas. */
+			url: champFacultatif(z.string().url()),
+			/** Post Instagram du club qui présente le partenaire : lien de
+			 * repli du logo quand il n'y a pas de site. */
+			lienInstagram: champFacultatif(z.string().url()),
+			/** Décocher masque le partenaire (fin de saison) sans supprimer
+			 * son fichier. */
+			actif: champAvecDefaut(z.boolean(), true),
 			/** Optionnelle : pas affichée pour l'instant (la section reste
 			 * volontairement sobre, logos seuls), disponible si besoin plus tard. */
 			description: champFacultatif(z.string()),

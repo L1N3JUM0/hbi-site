@@ -2,9 +2,19 @@
 import { Image } from "astro:assets";
 import logoSrc from "../assets/logo-transparent-blanc.png";
 import SocialIcon from "./SocialIcon.astro";
+import BandeauPartenaires from "./partenaires/BandeauPartenaires.astro";
+import { withBase } from "../utils/links";
+
+interface Props {
+	/** Masque le bandeau des partenaires (page technique, ou /partenaires qui les liste déjà). */
+	sansBandeau?: boolean;
+}
+const { sansBandeau = false } = Astro.props;
 
 const year = new Date().getFullYear();
 ---
+
+{!sansBandeau && <BandeauPartenaires />}
 
 <footer class="site-footer">
 	<div class="wrap">
@@ -49,7 +59,9 @@ const year = new Date().getFullYear();
 			</div>
 		</div>
 
-		<p class="copy">&copy; {year} Handball Islois</p>
+		<p class="copy">
+			&copy; {year} Handball Islois &middot; <a href={withBase("/partenaires")}>Partenaires</a>
+		</p>
 	</div>
 </footer>
 
@@ -120,6 +132,19 @@ const year = new Date().getFullYear();
 		margin: 2.75rem 0 0;
 		padding-top: 1.5rem;
 		border-top: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.copy a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.5rem;
+		color: rgba(255, 255, 255, 0.75);
+		text-decoration: none;
+	}
+	.copy a:hover {
+		color: var(--color-crimson);
+		text-decoration: underline;
 	}
 
 	@media (min-width: 700px) {

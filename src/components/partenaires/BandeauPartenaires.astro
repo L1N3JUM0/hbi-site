@@ -1,0 +1,172 @@
+---
+import { getPartenairesActifs } from "../../lib/partenaires";
+import { withBase } from "../../utils/links";
+import LogoPartenaire from "./LogoPartenaire.astro";
+
+const partenaires = await getPartenairesActifs();
+// Vitesse constante quel que soit le nombre de logos (~2,8 s par logo : un
+// tour complet en ~75 s pour 27 logos).
+const duree = `${Math.max(30, Math.round(partenaires.length * 2.8))}s`;
+---
+
+{
+	partenaires.length > 0 && (
+		<section class="bandeau" aria-labelledby="bandeau-partenaires-titre">
+			<p class="kicker" id="bandeau-partenaires-titre">
+				Ils soutiennent le HBI
+			</p>
+			<div class="fenetre">
+				<div class="piste" style={`--duree: ${duree}`}>
+					<ul class="liste">
+						{partenaires.map((p) => (
+							<li>
+								<LogoPartenaire nom={p.data.nom} logo={p.data.logo} url={p.data.url} lienInstagram={p.data.lienInstagram} />
+							</li>
+						))}
+					</ul>
+					{/* Copie pour la boucle sans à-coup : invisible des technologies d'assistance, hors tabulation. */}
+					<ul class="liste copie" aria-hidden="true">
+						{partenaires.map((p) => (
+							<li>
+								<LogoPartenaire nom={p.data.nom} logo={p.data.logo} url={p.data.url} lienInstagram={p.data.lienInstagram} horsTabulation />
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+			<a class="tous" href={withBase("/partenaires")}>
+				Voir tous nos partenaires <span aria-hidden="true">→</span>
+			</a>
+		</section>
+	)
+}
+
+<style>
+	.bandeau {
+		background: var(--color-white);
+		border-top: 3px solid var(--color-crimson);
+		padding: 1.75rem 0 1.25rem;
+		text-align: center;
+	}
+	.kicker {
+		color: var(--color-navy-deep);
+		opacity: 0.7;
+		font-weight: 700;
+		font-size: 1rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		margin: 0 1.5rem 1rem;
+	}
+	.fenetre {
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+		mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+	}
+	.piste {
+		display: flex;
+		width: max-content;
+		animation: defile var(--duree) linear infinite;
+	}
+	/* Pause au survol et dès qu'un logo reçoit le focus clavier. */
+	.piste:hover,
+	.piste:focus-within {
+		animation-play-state: paused;
+	}
+	.liste {
+		list-style: none;
+		margin: 0;
+		/* Le padding droit = l'écart entre logos : la copie se raccorde sans saut. */
+		padding: 0 2.5rem 0 0;
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 2.5rem;
+	}
+	.liste li {
+		display: flex;
+		align-items: center;
+	}
+	@keyframes defile {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.tous {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: 0.5rem;
+		padding: 0 0.5rem;
+		color: var(--color-navy);
+		font-weight: 800;
+		font-size: 1rem;
+		text-decoration: none;
+	}
+	.tous:hover {
+		text-decoration: underline;
+		color: var(--color-crimson);
+	}
+	.tous:focus-visible {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 2px;
+	}
+
+	/* Rendu "statique" : liste défilable à la main, sans copie. Appliqué sans
+	   animation (prefers-reduced-motion) ET dès que le focus clavier est dans le
+	   bandeau -- une animation en pause laissait sinon le logo focalisé hors
+	   écran (WCAG 2.4.7). Les deux blocs ci-dessous doivent rester identiques
+	   (CSS ne permet pas de partager un bloc entre @media et :focus-within). */
+	.fenetre:focus-within {
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+	}
+	.fenetre:focus-within .piste {
+		animation: none;
+		width: auto;
+	}
+	.fenetre:focus-within .copie {
+		display: none;
+	}
+	.fenetre:focus-within .liste {
+		padding: 0 2.5rem;
+	}
+	.fenetre:focus-within .liste li {
+		scroll-snap-align: center;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.fenetre {
+			overflow-x: auto;
+			scroll-snap-type: x proximity;
+		}
+		.piste {
+			animation: none;
+			width: auto;
+		}
+		.copie {
+			display: none;
+		}
+		.liste {
+			padding: 0 2.5rem;
+		}
+		.liste li {
+			scroll-snap-align: center;
+		}
+	}
+</style>
+
+<script>
+	// Le passage en rendu statique (CSS :focus-within) change la mise en page
+	// APRÈS que le navigateur a fait défiler vers le logo : on recentre donc le
+	// logo une fois la nouvelle mise en page appliquée, et on repart du début
+	// quand le focus quitte le bandeau pour que l'animation reprenne proprement.
+	document.querySelectorAll<HTMLElement>(".bandeau .fenetre").forEach((fenetre) => {
+		fenetre.addEventListener("focusin", (e) => {
+			const cible = e.target as HTMLElement;
+			requestAnimationFrame(() => cible.scrollIntoView({ inline: "center", block: "nearest" }));
+		});
+		fenetre.addEventListener("focusout", (e) => {
+			if (!fenetre.contains(e.relatedTarget as Node | null)) fenetre.scrollLeft = 0;
+		});
+	});
+</script>

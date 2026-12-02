@@ -538,9 +538,27 @@ site techniquement :
 
 ## Ajouter un partenaire
 
+Les partenaires défilent dans le bandeau « Ils soutiennent le HBI » au-dessus
+du pied de page de **toutes** les pages, et sont tous listés sur la page
+**/partenaires** (par ordre alphabétique, automatiquement : il n'y a rien à
+classer).
+
 1. Cliquez sur **Partenaires** puis **Nouveau partenaire**.
-2. Renseignez le nom, le logo et le site web du partenaire.
-3. **Enregistrer** : le changement part directement en ligne (voir
+2. Renseignez le **nom** et déposez le **logo**.
+   - Format conseillé : **PNG à fond transparent** ou **SVG**, d'au moins
+     **600 px de large**. Évitez une photo de carte de visite ou une capture
+     d'écran : le logo sera flou ou entouré d'un cadre.
+   - Le site ajuste tout seul la taille d'affichage (un logo très large et un
+     logo carré paraissent de taille équivalente) : inutile de les retoucher.
+3. **Site web** (facultatif) : si le partenaire en a un, le logo y renvoie.
+4. **Post Instagram du club** (facultatif) : l'adresse du post qui présente le
+   partenaire (`https://www.instagram.com/p/…`). Elle sert de lien de repli
+   quand il n'y a pas de site web. Sans site ni post, le logo s'affiche sans
+   lien.
+5. **Partenaire actif** : laissez coché pour l'afficher. En fin de saison,
+   **décochez** la case pour masquer un ancien partenaire sans le supprimer
+   (vous pourrez le réactiver l'an prochain).
+6. **Enregistrer** : le changement part directement en ligne (voir
    "Publication" ci-dessous).
 
 ## Publication

@@ -1,0 +1,195 @@
+---
+import "../styles/tokens.css";
+import Header from "../components/Header.astro";
+import PageBanner from "../components/PageBanner.astro";
+import Footer from "../components/Footer.astro";
+import Favicon from "../components/Favicon.astro";
+import LogoPartenaire from "../components/partenaires/LogoPartenaire.astro";
+import { getPartenairesActifs } from "../lib/partenaires";
+
+const partenaires = await getPartenairesActifs();
+const mailto = `mailto:6384006@sud.ffhandball.net?subject=${encodeURIComponent("Devenir partenaire du HBI")}`;
+---
+
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<Favicon />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Nos partenaires — Handball Islois</title>
+		<meta
+			name="description"
+			content="Les entreprises locales qui soutiennent le Handball Islois, club de L'Isle-sur-la-Sorgue. Devenez partenaire du HBI."
+		/>
+	</head>
+	<body>
+		<Header />
+		<PageBanner
+			title="Nos partenaires"
+			subtitle="Merci aux entreprises locales qui soutiennent le club et font vivre le handball islois."
+		/>
+
+		<section class="grille-section">
+			<div class="wrap">
+				{
+					partenaires.length > 0 ? (
+						<ul class="grille">
+							{partenaires.map((p) => (
+								<li>
+									<LogoPartenaire
+										nom={p.data.nom}
+										logo={p.data.logo}
+										url={p.data.url}
+										lienInstagram={p.data.lienInstagram}
+										surface={13000}
+										hMin={40}
+										hMax={96}
+										lMax={200}
+									/>
+									<span class="nom">{p.data.nom}</span>
+								</li>
+							))}
+						</ul>
+					) : (
+						<p class="vide">Les partenaires de la saison seront bientôt présentés ici.</p>
+					)
+				}
+			</div>
+		</section>
+
+		<section class="devenir">
+			<div class="wrap">
+				<h2>Devenir partenaire</h2>
+				<p>
+					Rejoignez les entreprises qui s&rsquo;affichent aux côtés du HBI : une belle visibilité locale auprès des familles de
+					L&rsquo;Isle-sur-la-Sorgue, et un soutien direct à la formation des jeunes joueurs et joueuses du club.
+				</p>
+				<p>Ici, on est avant tout une famille : nos partenaires en font partie.</p>
+				<a class="cta" href={mailto}>Devenir partenaire</a>
+			</div>
+		</section>
+
+		<Footer sansBandeau />
+	</body>
+</html>
+
+<style is:global>
+	* {
+		box-sizing: border-box;
+	}
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+	}
+	body {
+		font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+		background: var(--color-navy-deep);
+	}
+</style>
+
+<style>
+	.grille-section {
+		background: var(--color-white);
+		padding: 3rem 1.5rem;
+	}
+	.wrap {
+		max-width: 1100px;
+		margin: 0 auto;
+	}
+	.grille {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem 1rem;
+	}
+	.grille li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0.5rem;
+		text-align: center;
+	}
+	/* Zone de logo de hauteur fixe : les noms restent alignés d'une cellule à l'autre. */
+	.grille li :global(.logo-partenaire) {
+		min-height: 104px;
+		max-width: 100%;
+	}
+	.nom {
+		color: var(--color-navy-deep);
+		font-weight: 700;
+		font-size: 1rem;
+		line-height: 1.3;
+	}
+	.vide {
+		color: var(--color-navy-deep);
+		text-align: center;
+		font-size: 1.05rem;
+	}
+
+	.devenir {
+		background: var(--color-navy);
+		padding: 3.5rem 1.5rem;
+		text-align: center;
+	}
+	.devenir .wrap {
+		max-width: 680px;
+	}
+	h2 {
+		color: var(--color-white);
+		font-weight: 800;
+		font-size: clamp(1.6rem, 4vw, 2.2rem);
+		margin: 0 0 1.25rem;
+	}
+	.devenir p {
+		color: var(--color-white);
+		font-size: 1.05rem;
+		line-height: 1.6;
+		margin: 0 0 1rem;
+	}
+	.cta {
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		margin-top: 0.75rem;
+		background: var(--color-crimson);
+		color: var(--color-white);
+		font-weight: 800;
+		font-size: 1.05rem;
+		text-decoration: none;
+		padding: 0.9rem 2rem;
+		border-radius: 999px;
+		border: 2px solid var(--color-white);
+		transition: transform 0.15s ease;
+	}
+	.cta:hover {
+		transform: translateY(-2px);
+	}
+	.cta:focus-visible {
+		outline: 3px solid var(--color-white);
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cta {
+			transition: none;
+		}
+		.cta:hover {
+			transform: none;
+		}
+	}
+
+	@media (min-width: 700px) {
+		.grille {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	@media (min-width: 1000px) {
+		.grille {
+			grid-template-columns: repeat(5, 1fr);
+		}
+	}
+</style>

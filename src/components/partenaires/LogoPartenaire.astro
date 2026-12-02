@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+	nom: string;
+	logo: ImageMetadata;
+	url?: string;
+	lienInstagram?: string;
+	/** Surface visuelle visée (px²) : à hauteur égale un logo très large
+	 * écraserait un logo carré, on vise donc la même "masse" optique. */
+	surface?: number;
+	hMin?: number;
+	hMax?: number;
+	lMax?: number;
+	/** Le lien de la copie dupliquée du bandeau défilant sort de l'ordre de tabulation. */
+	horsTabulation?: boolean;
+}
+
+const { nom, logo, url, lienInstagram, surface = 5200, hMin = 24, hMax = 56, lMax = 160, horsTabulation = false } = Astro.props;
+
+const ratio = logo.width / logo.height;
+const hauteurIdeale = Math.min(hMax, Math.max(hMin, Math.sqrt(surface / ratio)));
+const largeur = Math.round(Math.min(hauteurIdeale * ratio, lMax));
+// Si la largeur a été bornée, on réduit la hauteur pour garder les proportions.
+const hauteur = Math.round(largeur / ratio);
+
+// Logos fournis comme cartes opaques (fond noir/gris) : léger arrondi pour
+// qu'ils se lisent comme des pastilles voulues, sans autre traitement.
+const CARTES_OPAQUES = ["donnat-maconnerie", "eptb", "garage-dercole"];
+const source = `${(logo as any).fsPath ?? ""} ${logo.src}`;
+const opaque = CARTES_OPAQUES.some((n) => source.includes(n));
+
+const href = url || lienInstagram;
+const libelle = url
+	? `${nom} — site du partenaire (nouvel onglet)`
+	: `${nom} — présentation sur Instagram (nouvel onglet)`;
+---
+
+{
+	href ? (
+		<a class="logo-partenaire" href={href} target="_blank" rel="noopener noreferrer" aria-label={libelle} tabindex={horsTabulation ? -1 : undefined}>
+			<Image src={logo} alt={nom} width={largeur} height={hauteur} densities={[1, 2]} class:list={{ opaque }} />
+		</a>
+	) : (
+		<span class="logo-partenaire">
+			<Image src={logo} alt={nom} width={largeur} height={hauteur} densities={[1, 2]} class:list={{ opaque }} />
+		</span>
+	)
+}
+
+<style>
+	.logo-partenaire {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 4px;
+	}
+	a.logo-partenaire:focus-visible {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 4px;
+	}
+	.logo-partenaire :global(img) {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		object-fit: contain;
+	}
+	.logo-partenaire :global(img.opaque) {
+		border-radius: 8px;
+	}
+</style>
