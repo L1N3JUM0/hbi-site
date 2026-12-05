@@ -1,6 +1,6 @@
 {
 	"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculin-inter-dep-33194/poule-196031/classements/",
-	"fetchedAt": "2026-12-04T04:56:31.039Z",
+	"fetchedAt": "2026-12-05T12:51:18.150Z",
 	"classement": [
 		{
 			"id": "10621049",
@@ -117,8 +117,8 @@
 			"butMoins": "126",
 			"diff": "-41",
 			"dernieresRencontres": "-1;-1;-1;-1;-1",
-			"equipe_libelle": "ENT EMBRUN-BRIANÇON",
-			"equipe_logoActif": "1",
+			"equipe_libelle": "CONVENTION U18 G EMBRUN BRIANCON",
+			"equipe_logoActif": "0",
 			"structure_logo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg",
 			"ext_structureId": "3515"
 		},
@@ -173,8 +173,8 @@
 			"totalArrets": "0",
 			"nom": "GARCIA",
 			"prenom": "AMAURY",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -184,8 +184,8 @@
 			"totalArrets": "0",
 			"nom": "KARAKURT",
 			"prenom": "ENI",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -228,8 +228,8 @@
 			"totalArrets": "0",
 			"nom": "ELZEARD",
 			"prenom": "JULES",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -239,8 +239,8 @@
 			"totalArrets": "0",
 			"nom": "DRUEZ",
 			"prenom": "HUGO",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -250,8 +250,8 @@
 			"totalArrets": "0",
 			"nom": "MASCHINO",
 			"prenom": "EVAN",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -437,8 +437,8 @@
 			"totalArrets": "0",
 			"nom": "MONCHICOURT",
 			"prenom": "ARON",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -459,8 +459,8 @@
 			"totalArrets": "0",
 			"nom": "SAVINA",
 			"prenom": "OSCAR",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -503,8 +503,8 @@
 			"totalArrets": "0",
 			"nom": "DAMBEL",
 			"prenom": "JOLAN",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -525,8 +525,8 @@
 			"totalArrets": "0",
 			"nom": "GANDILLOT",
 			"prenom": "ESTEBANE",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -536,8 +536,8 @@
 			"totalArrets": "0",
 			"nom": "D'AMICO",
 			"prenom": "ARSENE",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -547,8 +547,8 @@
 			"totalArrets": "0",
 			"nom": "SANCHEZ-SILVA",
 			"prenom": "EVAN",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -778,8 +778,8 @@
 			"totalArrets": "0",
 			"nom": "JAUFFRED",
 			"prenom": "LOUIS",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -855,8 +855,8 @@
 			"totalArrets": "36",
 			"nom": "ORTIZ CUENOT",
 			"prenom": "VICTOR",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -1009,8 +1009,8 @@
 			"totalArrets": "0",
 			"nom": "RAPIN",
 			"prenom": "RAPHAEL",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
@@ -1053,8 +1053,8 @@
 			"totalArrets": "0",
 			"nom": "BRUN",
 			"prenom": "PACOME",
-			"showEquipeLogo": "1",
-			"equipeLibelle": "ENT EMBRUN-BRIANÇON",
+			"showEquipeLogo": "0",
+			"equipeLibelle": "CONVENTION U18 G EMBRUN BRIANCON",
 			"structureLogo": "2020-07-26-1d13aea2-bfe2-47a8-b1a8-ba8296e8c356.jpg"
 		},
 		{
