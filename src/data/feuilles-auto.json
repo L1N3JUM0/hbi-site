@@ -59,7 +59,7 @@
 			"adversaire": "HANDBALL CLUB ORANGE 2",
 			"equipeSlug": "u11-mixtes",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-196084/rencontre-2716925/",
-			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"derniereTentative": "2026-12-06T12:48:37.669Z",
 			"code": "WAGWDPM",
 			"statut": "attente_score"
 		},
@@ -705,7 +705,7 @@
 			"adversaire": "HANDBALL CLUB VALREAS",
 			"equipeSlug": "u15-feminines",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-feminines-inter-dep-poule-1-33207/poule-196377/rencontre-2720689/",
-			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"derniereTentative": "2026-12-06T12:48:37.669Z",
 			"code": "WAGWJJI",
 			"statut": "attente_score"
 		},
@@ -807,6 +807,17 @@
 			"code": "WAGYLOH",
 			"statut": "importee",
 			"scoreVuLe": "2026-11-29T15:13:50.830Z"
+		},
+		"3076729": {
+			"date": "2026-12-06T09:30:00.000Z",
+			"competition": "U11 MIXTE - CHAMPIONNATS - EXCELLENCE",
+			"adversaire": "AVIGNON HANDBALL 1",
+			"equipeSlug": "u11-mixtes",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-199194/rencontre-2750927/",
+			"derniereTentative": "2026-12-06T12:48:37.669Z",
+			"code": "WAGYLOL",
+			"scoreVuLe": "2026-12-06T12:48:37.669Z",
+			"statut": "importee"
 		},
 		"3076813": {
 			"date": "2026-11-08T10:30:00.000Z",
