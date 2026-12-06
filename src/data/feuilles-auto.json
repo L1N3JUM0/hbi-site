@@ -59,7 +59,7 @@
 			"adversaire": "HANDBALL CLUB ORANGE 2",
 			"equipeSlug": "u11-mixtes",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-196084/rencontre-2716925/",
-			"derniereTentative": "2026-12-05T12:50:43.473Z",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
 			"code": "WAGWDPM",
 			"statut": "attente_score"
 		},
@@ -233,6 +233,17 @@
 			"derniereTentative": "2026-11-29T01:54:31.223Z",
 			"code": "WAGRINY",
 			"scoreVuLe": "2026-11-29T01:54:31.223Z",
+			"statut": "importee"
+		},
+		"2996945": {
+			"date": "2026-12-05T13:00:00.000Z",
+			"competition": "CHAMPIONNAT U15 EXCELLENCE MASCULIN",
+			"adversaire": "GARDANNE SIMIANE HANDBALL",
+			"equipeSlug": "u15-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/championnat-u15-excellence-masculin-32450/poule-190653/rencontre-2635304/",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"code": "WAGRIOD",
+			"scoreVuLe": "2026-12-06T02:08:51.989Z",
 			"statut": "importee"
 		},
 		"3017764": {
@@ -443,6 +454,17 @@
 			"scoreVuLe": "2026-11-29T19:08:15.358Z",
 			"statut": "importee"
 		},
+		"3017880": {
+			"date": "2026-12-05T19:00:00.000Z",
+			"competition": "DIVISION 1 MASCULINS",
+			"adversaire": "HANDBALL CLUB ORANGE",
+			"equipeSlug": "seniors-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/division-1-masculins-32649/poule-192119/rencontre-2670146/",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"code": "WAGTINB",
+			"scoreVuLe": "2026-12-06T02:08:51.989Z",
+			"statut": "importee"
+		},
 		"3042002": {
 			"date": "2026-10-10T16:00:00.000Z",
 			"competition": "U18 MASCULIN INTER DEP",
@@ -484,6 +506,17 @@
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculin-inter-dep-33194/poule-196031/rencontre-2716475/",
 			"derniereTentative": "2026-11-29T19:08:15.358Z",
 			"code": "WAGWCYB",
+			"statut": "importee"
+		},
+		"3042014": {
+			"date": "2026-12-05T16:00:00.000Z",
+			"competition": "U18 MASCULIN INTER DEP",
+			"adversaire": "DIGNE LES BAINS HANDBALL",
+			"equipeSlug": "u18-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u18-masculin-inter-dep-33194/poule-196031/rencontre-2716479/",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"code": "WAGWCYF",
+			"scoreVuLe": "2026-12-06T02:08:51.989Z",
 			"statut": "importee"
 		},
 		"3043197": {
@@ -537,6 +570,17 @@
 			"derniereTentative": "2026-11-29T19:08:15.358Z",
 			"code": "WAGWDNG",
 			"scoreVuLe": "2026-11-29T19:08:15.358Z",
+			"statut": "importee"
+		},
+		"3043217": {
+			"date": "2026-12-05T13:00:00.000Z",
+			"competition": "U17 FEMININES INTER DEP POULE 1",
+			"adversaire": "HANDBALL CLUB MONTEUX",
+			"equipeSlug": "u17-feminines",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u17-feminines-inter-dep-poule-1-33205/poule-196082/rencontre-2716871/",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"code": "WAGWDNK",
+			"scoreVuLe": "2026-12-06T02:08:51.989Z",
 			"statut": "importee"
 		},
 		"3043253": {
@@ -654,6 +698,16 @@
 			"code": "WAGWJJD",
 			"scoreVuLe": "2026-11-29T01:54:31.223Z",
 			"statut": "importee"
+		},
+		"3043399": {
+			"date": "2026-12-05T16:30:00.000Z",
+			"competition": "U15 FEMININES INTER DEP POULE 1",
+			"adversaire": "HANDBALL CLUB VALREAS",
+			"equipeSlug": "u15-feminines",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-feminines-inter-dep-poule-1-33207/poule-196377/rencontre-2720689/",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"code": "WAGWJJI",
+			"statut": "attente_score"
 		},
 		"3044993": {
 			"date": "2026-10-17T17:30:00.000Z",
@@ -786,6 +840,17 @@
 			"code": "WAGYLSN",
 			"statut": "importee",
 			"scoreVuLe": "2026-11-29T15:13:50.830Z"
+		},
+		"3076823": {
+			"date": "2026-12-05T14:30:00.000Z",
+			"competition": "U11 MIXTE - CHAMPIONNATS - HONNEUR 2",
+			"adversaire": "HANDBALL CLUB PERNOIS",
+			"equipeSlug": "u11-mixtes",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-199196/rencontre-2751035/",
+			"derniereTentative": "2026-12-06T02:08:51.989Z",
+			"code": "WAGYLSP",
+			"scoreVuLe": "2026-12-06T02:08:51.989Z",
+			"statut": "importee"
 		},
 		"3077455": {
 			"date": "2026-11-21T18:30:00.000Z",
