@@ -11,7 +11,9 @@ horaires: Mercredi 14h-15h30
 encadrants: Lydie et Teddy
 tarif: 170 €
 description: Entraînements le mercredi de 14h à 15h30, encadrés par Lydie et Teddy.
-photoProfil: /src/assets/u9.webp
+presentation: ''
+public: ''
+photoProfil: /src/assets/u9-1.webp
 galerie:
   - /src/assets/u9.webp
   - /src/assets/vie-club-1.jpg
