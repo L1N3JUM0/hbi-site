@@ -12,11 +12,14 @@ calendriers:
     libelle: ''
     classementUrl: ''
     statistiquesUrl: ''
+    coupe: false
 horaires: Mardi et jeudi 17h30-19h
 encadrants: Teddy et Laurent
 tarif: 190 €
 description: Entraînements le mardi et le jeudi de 17h30 à 19h, encadrés par Teddy et Laurent.
-photoProfil: ../../assets/u13-masculins-1.jpg
+presentation: ''
+public: ''
+photoProfil: /src/assets/u13m.webp
 galerie:
   - ../../assets/u13-masculins-1.jpg
   - ../../assets/action-2.jpg
