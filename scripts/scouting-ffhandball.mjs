@@ -33,7 +33,7 @@
  * générées, voir src/pages/[scouting]/). Ne jamais afficher ce slug dans
  * les logs : ceux de GitHub Actions peuvent être publics.
  */
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { lireFrontmatter } from "./frontmatter.mjs";
@@ -414,6 +414,30 @@ async function ficheEquipe(equipe, categorie) {
 	if (!rencontre) return { ...base, statut: "ok", match, fiche: null };
 	const fiche = await section("fiche", () => (equipe.coupe ? ficheCoupe(equipe, categorie, qui, rencontre) : ficheChampionnat(equipe, categorie, ev, qui, rencontre)));
 	return { ...base, statut: "ok", match, fiche };
+}
+
+// Build déclenché par un commit (modif CMS) : le workflow a restauré les
+// données du build précédent (cache GitHub chiffré, voir deploy.yml). On
+// les réutilise si elles sont complètes et récentes, plutôt que de refaire
+// ~120 requêtes espacées (≈ 4 min). Les builds planifiés (quotidien + soirs
+// de match) régénèrent toujours tout. Au-delà de REUTILISATION_MAX_H, on
+// régénère quand même : une fiche ne doit pas survivre longtemps à son match.
+const REUTILISATION_MAX_H = 26;
+if (process.env.FFH_REUTILISER === "1") {
+	const ages = CATEGORIES.map((c) => {
+		try {
+			const { genereLe } = JSON.parse(readFileSync(join(SCOUTING_DIR, `${c.id}.json`), "utf-8"));
+			return (Date.now() - new Date(genereLe).getTime()) / 3_600_000;
+		} catch {
+			return Infinity;
+		}
+	});
+	const plusVieux = Math.max(...ages);
+	if (plusVieux <= REUTILISATION_MAX_H) {
+		log(`données du build précédent réutilisées (âge max ${plusVieux.toFixed(1)} h), aucune requête.`);
+		process.exit(0);
+	}
+	log("réutilisation demandée mais données absentes ou trop anciennes : régénération complète.");
 }
 
 // Repartir d'un dossier vide : une fiche d'un build précédent ne doit

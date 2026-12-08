@@ -18,6 +18,9 @@ src/data/import-erreurs.generated.json
 # Données des pages de scouting coachs (voir scripts/scouting-ffhandball.mjs) :
 # noms de joueur·se·s adverses, régénérées à chaque build, jamais commitées.
 src/data/scouting/
+# Copie chiffrée du précédent, transmise d'un build à l'autre par le cache
+# GitHub (voir .github/workflows/deploy.yml).
+.cache-scouting/
 
 # dependencies
 node_modules/

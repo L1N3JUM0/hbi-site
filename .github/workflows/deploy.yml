@@ -61,6 +61,40 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      # Builds déclenchés par un commit (modifs CMS) : on ne refait pas les
+      # requêtes vers ffhandball.fr (scouting ≈ 4 min, stats ≈ 30 s, pauses
+      # de politesse comprises), on réutilise les données du dernier build.
+      # Les builds planifiés et manuels régénèrent toujours tout. Voir
+      # FFH_REUTILISER dans scripts/scouting-ffhandball.mjs et
+      # scripts/import-stats-ffhandball.mjs.
+      #
+      # Le scouting (gitignoré : noms de joueur·se·s adverses) passe d'un
+      # build à l'autre par le cache GitHub, CHIFFRÉ avec SCOUTING_SLUG : le
+      # dépôt est public, et un workflow de fork peut lire les caches de
+      # main, mais jamais les secrets. Échec de restauration ou de
+      # déchiffrement -> le script régénère tout, comme avant.
+      - name: Restaurer le cache du scouting
+        if: github.event_name == 'push'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache-scouting
+          key: scouting-${{ github.run_id }}
+          restore-keys: scouting-
+
+      - name: Déchiffrer le cache du scouting
+        if: github.event_name == 'push'
+        env:
+          SCOUTING_SLUG: ${{ secrets.SCOUTING_SLUG }}
+        run: |
+          f=.cache-scouting/scouting.tar.gz.enc
+          if [ -n "$SCOUTING_SLUG" ] && [ -f "$f" ]; then
+            mkdir -p src/data
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SCOUTING_SLUG -in "$f" | tar -xzf - -C src/data \
+              || { echo "Cache scouting illisible, régénération complète."; rm -rf src/data/scouting; }
+          else
+            echo "Pas de cache scouting : régénération complète."
+          fi
+
       - name: Build Astro
         # LICENCE_HASH_PEPPER : pépin secret du hachage des numéros de
         # licence (voir src/lib/fdme/licenceHash.mjs) -- injecté ici comme
@@ -74,7 +108,25 @@ jobs:
         env:
           LICENCE_HASH_PEPPER: ${{ secrets.LICENCE_HASH_PEPPER }}
           SCOUTING_SLUG: ${{ secrets.SCOUTING_SLUG }}
+          FFH_REUTILISER: ${{ github.event_name == 'push' && '1' || '0' }}
         run: npm run build
+
+      - name: Chiffrer le scouting pour le prochain build
+        env:
+          SCOUTING_SLUG: ${{ secrets.SCOUTING_SLUG }}
+        run: |
+          rm -rf .cache-scouting
+          if [ -n "$SCOUTING_SLUG" ] && [ -d src/data/scouting ]; then
+            mkdir -p .cache-scouting
+            tar -czf - -C src/data scouting | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:SCOUTING_SLUG -out .cache-scouting/scouting.tar.gz.enc
+          fi
+
+      - name: Sauvegarder le cache du scouting
+        if: hashFiles('.cache-scouting/scouting.tar.gz.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache-scouting
+          key: scouting-${{ github.run_id }}
 
       - name: Vérifier qu'aucune feuille de match (PDF) ne sera commitée
         # Les feuilles portent noms et numéros de licence en clair : aucune

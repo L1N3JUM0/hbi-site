@@ -44,6 +44,16 @@ const HBI_STRUCTURE_ID = "3577";
  * jamais bombarder le site de la fédération à chaque build. */
 const DELAI_ENTRE_REQUETES_MS = 1500;
 
+// Build déclenché par un commit (modif CMS) : les fichiers générés sont
+// commités dans le dépôt par les builds planifiés (voir deploy.yml), on
+// les garde tels quels au lieu de refaire les requêtes à la fédération.
+// Une nouvelle URL de stats saisie dans le CMS sera prise en compte au
+// prochain build planifié (ou en lançant le workflow à la main).
+if (process.env.FFH_REUTILISER === "1") {
+	console.log("[import-stats-ffhandball] build sur commit : fichiers du dépôt conservés, aucune requête.");
+	process.exit(0);
+}
+
 mkdirSync(BRUTES_DIR, { recursive: true });
 mkdirSync(POULES_DIR, { recursive: true });
 
