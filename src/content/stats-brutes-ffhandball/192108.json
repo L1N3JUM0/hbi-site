@@ -1,6 +1,6 @@
 {
 	"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/division-1-feminines-32648/poule-192108/classements/",
-	"fetchedAt": "2026-12-09T17:33:45.153Z",
+	"fetchedAt": "2026-12-10T19:08:24.952Z",
 	"classement": [
 		{
 			"id": "10615049",
@@ -76,7 +76,7 @@
 			"butPlus": "153",
 			"butMoins": "135",
 			"diff": "18",
-			"dernieresRencontres": "1;1;1;-1;1",
+			"dernieresRencontres": "1;-1;1;-1;-1",
 			"equipe_libelle": "MAZAN-SORGUES HANDBALL (+16)",
 			"equipe_logoActif": "0",
 			"structure_logo": "2025-09-19-e78c2c9a-7f7d-402a-853b-5d174ddb9404.png",
