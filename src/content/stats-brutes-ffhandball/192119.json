@@ -1,6 +1,6 @@
 {
 	"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/division-1-masculins-32649/poule-192119/classements/",
-	"fetchedAt": "2026-12-11T20:22:24.658Z",
+	"fetchedAt": "2026-12-12T19:11:52.273Z",
 	"classement": [
 		{
 			"id": "10615057",
@@ -16,7 +16,7 @@
 			"butPlus": "239",
 			"butMoins": "141",
 			"diff": "98",
-			"dernieresRencontres": "1;1;1;1;1",
+			"dernieresRencontres": "1;1;1;1;-1",
 			"equipe_libelle": "HANDBALL CLUB ORANGE",
 			"equipe_logoActif": "1",
 			"structure_logo": "2024-06-12-f09f9018-5fbb-48ab-ba11-dcc688a9aa24.png",
@@ -76,7 +76,7 @@
 			"butPlus": "186",
 			"butMoins": "164",
 			"diff": "22",
-			"dernieresRencontres": "-1;1;1;1;1",
+			"dernieresRencontres": "1;1;1;1;-1",
 			"equipe_libelle": "HANDBALL CLUB VALREAS",
 			"equipe_logoActif": "1",
 			"structure_logo": "2026-06-05-700b853c-4af0-4959-a4c0-ea4e44299bb2.png",
@@ -96,7 +96,7 @@
 			"butPlus": "138",
 			"butMoins": "131",
 			"diff": "7",
-			"dernieresRencontres": "1;-1;-1;1;-1",
+			"dernieresRencontres": "-1;-1;1;-1;-1",
 			"equipe_libelle": "HANDBALL CLUB CARPENTRAS",
 			"equipe_logoActif": "1",
 			"structure_logo": "2024-05-23-e369fad5-1df8-488d-a160-80766caecb4f.png",
@@ -136,7 +136,7 @@
 			"butPlus": "135",
 			"butMoins": "166",
 			"diff": "-31",
-			"dernieresRencontres": "1;-1;1;-1;-1",
+			"dernieresRencontres": "-1;1;-1;-1;-1",
 			"equipe_libelle": "HANDBALL CONCERNADE",
 			"equipe_logoActif": "1",
 			"structure_logo": "2015-08-17-3c5d5ea7-3296-42e1-a7bd-bd33284b9289.jpg",
