@@ -1,6 +1,6 @@
 {
 	"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u17-feminines-inter-dep-poule-1-33205/poule-196082/statistiques/",
-	"fetchedAt": "2026-12-13T18:44:38.435Z",
+	"fetchedAt": "2026-12-13T19:56:47.230Z",
 	"classement": [
 		{
 			"id": "10621238",
@@ -276,7 +276,7 @@
 		},
 		{
 			"individuId": "2817679",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "25",
 			"totalArrets": "0",
 			"nom": "GAUTHIER",
@@ -441,7 +441,7 @@
 		},
 		{
 			"individuId": "3274824",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "35",
 			"totalArrets": "0",
 			"nom": "TOURTAY",
@@ -672,7 +672,7 @@
 		},
 		{
 			"individuId": "3460972",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "46",
 			"totalArrets": "0",
 			"nom": "COIPEL",
@@ -705,7 +705,7 @@
 		},
 		{
 			"individuId": "3512360",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "0",
 			"totalArrets": "0",
 			"nom": "GRECO",
@@ -716,7 +716,7 @@
 		},
 		{
 			"individuId": "3521029",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "17",
 			"totalArrets": "0",
 			"nom": "SIMON",
@@ -837,7 +837,7 @@
 		},
 		{
 			"individuId": "3552959",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "53",
 			"totalArrets": "0",
 			"nom": "POUIZIN",
@@ -1255,7 +1255,7 @@
 		},
 		{
 			"individuId": "4318294",
-			"matchCount": "3",
+			"matchCount": "4",
 			"totalButs": "0",
 			"totalArrets": "0",
 			"nom": "IRIS",
