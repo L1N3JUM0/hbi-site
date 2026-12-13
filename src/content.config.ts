@@ -627,6 +627,24 @@ const classementLignePoule = z.object({
 	diff: z.number(),
 });
 
+/** Une ligne du classement COMPLET d'une poule (toutes équipes, HBI compris),
+ * générée par scripts/classement-complet.mjs. */
+const classementLigneComplete = z.object({
+	place: z.number(),
+	equipe: z.string(),
+	estHbi: z.boolean(),
+	equipeNumero: champFacultatif(z.string()),
+	point: z.number(),
+	joue: z.number(),
+	gagne: z.number(),
+	nul: z.number(),
+	perdu: z.number(),
+	butPlus: z.number(),
+	butMoins: z.number(),
+	diff: z.number(),
+	forme: listeTolerante(z.array(z.enum(["V", "N", "D"]))),
+});
+
 /**
  * Classement + stats joueurs d'une poule FFHandball, saison en cours
  * uniquement -- un fichier par poule, généré par
@@ -652,6 +670,10 @@ const statistiquesPoules = defineCollection({
 		pouleUrl: z.string().url(),
 		misAJour: z.coerce.date(),
 		classement: z.array(classementLignePoule),
+		/** Toutes les équipes de la poule, triées par place. Tolérant : absent
+		 * ou mal formé (une seule ligne invalide suffit), il devient une liste
+		 * vide et le tableau ne s'affiche simplement pas. */
+		classementComplet: listeTolerante(z.array(classementLigneComplete)),
 		joueurs: z.array(statJoueurPoule),
 	}),
 });

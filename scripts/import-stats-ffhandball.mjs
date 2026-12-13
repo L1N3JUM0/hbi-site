@@ -31,6 +31,7 @@ import { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from "n
 import { join } from "node:path";
 import { lireFrontmatter } from "./frontmatter.mjs";
 import { extraireNumeroEquipe } from "../src/lib/fdme/equipeMatch.mjs";
+import { classementComplet } from "./classement-complet.mjs";
 
 const EQUIPES_DIR = "src/content/equipes";
 const BRUTES_DIR = "src/content/stats-brutes-ffhandball";
@@ -133,6 +134,7 @@ function frontmatter(data) {
 	set("pouleUrl", data.pouleUrl);
 	set("misAJour", data.misAJour.toISOString());
 	set("classement", data.classement);
+	set("classementComplet", data.classementComplet);
 	set("joueurs", data.joueurs);
 	lignes.push("---", "");
 	return lignes.join("\n");
@@ -218,6 +220,10 @@ for (let i = 0; i < pouleIds.length; i++) {
 				diff: Number(c.diff),
 			}));
 
+		// Toutes les équipes de la poule (affiché en repli sur les fiches
+		// équipe) ; `classement` ci-dessus reste filtré HBI, utilisé ailleurs.
+		const complet = classementComplet(brut.classement, { hbiStructureId: HBI_STRUCTURE_ID, equipeNumeroDepuisLibelle });
+
 		// Pas de ext_structureId sur les lignes de stats joueurs (voir le
 		// commentaire en tête de fichier) : seul le nom du club, en toutes
 		// lettres dans le libellé, permet de reconnaître ses lignes -- même
@@ -239,7 +245,7 @@ for (let i = 0; i < pouleIds.length; i++) {
 			console.warn(`[import-stats-ffhandball] ${pouleUrl} : aucune ligne du HBI reconnue (structureId ou libellé), ignoré.`);
 			ignorees++;
 		} else {
-			writeFileSync(join(POULES_DIR, `${pouleId}.md`), frontmatter({ pouleUrl, misAJour: new Date(), classement, joueurs }), "utf-8");
+			writeFileSync(join(POULES_DIR, `${pouleId}.md`), frontmatter({ pouleUrl, misAJour: new Date(), classement, classementComplet: complet, joueurs }), "utf-8");
 			ok++;
 		}
 	} catch (error) {

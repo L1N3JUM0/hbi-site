@@ -1,5 +1,7 @@
 ---
 import ListeResultats from "./ListeResultats.astro";
+import ClassementPoule from "./ClassementPoule.astro";
+import { getClassementsEquipe } from "../../lib/classements";
 import { getResultatsForEquipe, resultatsParSaison, aPlusieursEquipes, ordreGroupesEquipe } from "../../lib/resultats";
 
 interface Props {
@@ -9,7 +11,7 @@ interface Props {
 	 * sert uniquement à ordonner et nommer les groupes quand la catégorie
 	 * compte plusieurs équipes (voir ordreGroupesEquipe() dans
 	 * src/lib/resultats.ts) ; sans effet pour une catégorie à équipe unique. */
-	calendriers?: { libelle?: string }[];
+	calendriers?: { libelle?: string; statistiquesUrl?: string }[];
 	/** Libellé du repli de la saison en cours ("Résultats" par défaut). */
 	titreSaison?: string;
 }
@@ -24,12 +26,19 @@ const { saisonEnCours, saisonsPrecedentes } = resultatsParSaison(tousLesResultat
  * cours) pour que la saison en cours et les archives utilisent le même
  * ordre et les mêmes libellés de groupe. */
 const ordreGroupes = aPlusieursEquipes(tousLesResultats) ? ordreGroupesEquipe(tousLesResultats, calendriers) : null;
+
+/** Classement(s) de poule de la saison en cours -- vide (rien d'affiché) pour
+ * une équipe sans `statistiquesUrl`. */
+const classements = saisonEnCours.length > 0 ? await getClassementsEquipe(calendriers) : [];
 ---
 
 {
 	saisonEnCours.length > 0 && (
 		<details class="resultats">
 			<summary>{titreSaison} ({saisonEnCours.length})</summary>
+			{classements.map((c) => (
+				<ClassementPoule classement={c} />
+			))}
 			<ListeResultats resultats={saisonEnCours} affichageStats={affichageStats} ordreGroupes={ordreGroupes} />
 		</details>
 	)

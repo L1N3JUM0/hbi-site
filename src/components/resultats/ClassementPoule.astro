@@ -1,0 +1,226 @@
+---
+import { casseNomClub } from "../../lib/nomsClubs";
+import { jourHeureParis } from "../../lib/dateParis";
+import type { ClassementEquipe } from "../../lib/classements";
+
+interface Props {
+	classement: ClassementEquipe;
+}
+
+const { classement } = Astro.props;
+const { titre, classementUrl, poule } = classement;
+const lignes = poule.classementComplet;
+const nbHbi = lignes.filter((l) => l.estHbi).length;
+
+const ordinal = (n: number) => (n === 1 ? "1ᵉʳ" : `${n}ᵉ`);
+const signe = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
+const FORME = { V: "Victoire", N: "Nul", D: "Défaite" } as const;
+
+/** Résumé visible sans déplier. Une seule équipe HBI : « 6ᵉ / 8 · 14 pts » ;
+ * deux (poule partagée) : « HBI 1 : 2ᵉ · HBI 2 : 7ᵉ / 9 ». */
+const hbi = lignes.filter((l) => l.estHbi);
+const resume =
+	hbi.length === 1
+		? `${ordinal(hbi[0].place)} / ${lignes.length} · ${hbi[0].point} pts`
+		: hbi.length > 1
+			? `${hbi.map((l) => `HBI ${l.equipeNumero ?? "1"} : ${ordinal(l.place)}`).join(" · ")} / ${lignes.length}`
+			: `${lignes.length} équipes`;
+const intitule = `${titre ? `${titre} · ` : ""}Classement — ${resume}`;
+---
+
+<details class="saison classement-poule">
+	<summary>{intitule}</summary>
+	<div class="defilement">
+		<table>
+			<caption class="sr-only">Classement de la poule{titre ? ` ${titre}` : ""}</caption>
+			<thead>
+				<tr>
+					<th scope="col">Pl.</th>
+					<th scope="col" class="equipe">Équipe</th>
+					<th scope="col"><abbr title="Matchs joués">J</abbr></th>
+					<th scope="col"><abbr title="Points">Pts</abbr></th>
+					<th scope="col" class="detail"><abbr title="Victoires">G</abbr></th>
+					<th scope="col" class="detail"><abbr title="Nuls">N</abbr></th>
+					<th scope="col" class="detail"><abbr title="Défaites">P</abbr></th>
+					<th scope="col" class="detail"><abbr title="Différence de buts">Diff</abbr></th>
+					<th scope="col" class="detail">Forme</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					lignes.map((l) => (
+						<tr class:list={{ hbi: l.estHbi }} aria-current={l.estHbi ? "true" : undefined}>
+							<th scope="row">{l.place}</th>
+							<td class="equipe">
+								{casseNomClub(l.equipe)}
+								{l.estHbi && nbHbi > 0 && <span class="sr-only"> (Handball Islois)</span>}
+							</td>
+							<td>{l.joue}</td>
+							<td class="pts">{l.point}</td>
+							<td class="detail">{l.gagne}</td>
+							<td class="detail">{l.nul}</td>
+							<td class="detail">{l.perdu}</td>
+							<td class="detail">{signe(l.diff)}</td>
+							<td class="detail">
+								{l.forme.length > 0 && (
+									<span class="forme">
+										{l.forme.map((f) => (
+											<span class={`pastille pastille--${f}`}>
+												<span aria-hidden="true">{f}</span>
+												<span class="sr-only">{FORME[f]}</span>
+											</span>
+										))}
+									</span>
+								)}
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+	<p class="source">
+		Source : FFHandball, mis à jour le {jourHeureParis(poule.misAJour)} ·
+		<a href={classementUrl} rel="noopener">Classement officiel</a>
+	</p>
+</details>
+
+<style>
+	/* Même repli que .saison de ResultatsEquipe (styles scopés, donc recopiés) ;
+	   la classe "saison" reste posée pour les surcharges de FicheEquipe. */
+	.classement-poule {
+		margin: 0.5rem 0 0.5rem 1rem;
+	}
+	.classement-poule > summary {
+		cursor: pointer;
+		list-style: none;
+		color: rgba(255, 255, 255, 0.85);
+		font-size: 0.8rem;
+		font-weight: 700;
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+	.classement-poule > summary::-webkit-details-marker {
+		display: none;
+	}
+	.classement-poule > summary::before {
+		content: "▸";
+		display: inline-block;
+		margin-right: 0.5rem;
+		transition: transform 0.15s ease;
+	}
+	.classement-poule[open] > summary::before {
+		transform: rotate(90deg);
+	}
+
+	.defilement {
+		overflow-x: auto;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 1rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-white);
+	}
+	th,
+	td {
+		padding: 0.5rem 0.4rem;
+		text-align: center;
+		border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
+	}
+	thead th {
+		font-size: 1rem;
+		font-weight: 700;
+		color: color-mix(in srgb, var(--color-white) 80%, transparent);
+	}
+	abbr {
+		text-decoration: none;
+	}
+	.equipe {
+		text-align: left;
+	}
+	tbody th {
+		font-weight: 400;
+	}
+	tr.hbi {
+		background: var(--color-white);
+		color: var(--color-navy-deep);
+		font-weight: 700;
+	}
+	tr.hbi th,
+	tr.hbi td {
+		border-bottom-color: var(--color-white);
+	}
+	.pts {
+		font-weight: 700;
+	}
+
+	.forme {
+		display: inline-flex;
+		gap: 0.2rem;
+	}
+	.pastille {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 50%;
+		border: 2px solid transparent;
+		font-size: 0.8rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+	.pastille--V {
+		background: var(--color-blue);
+		color: var(--color-white);
+	}
+	.pastille--N {
+		border-color: var(--color-blue);
+		color: inherit;
+	}
+	.pastille--D {
+		background: var(--color-crimson);
+		color: var(--color-white);
+	}
+
+	.source {
+		margin: 0.5rem 0 0.75rem;
+		font-size: 1rem;
+		color: color-mix(in srgb, var(--color-white) 80%, transparent);
+	}
+	.source a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--color-white);
+		font-weight: 700;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	/* Mobile étroit : seulement Pl., Équipe, J, Pts. */
+	@media (max-width: 420px) {
+		.detail {
+			display: none;
+		}
+		.classement-poule {
+			margin-left: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.classement-poule > summary::before {
+			transition: none;
+		}
+	}
+</style>
