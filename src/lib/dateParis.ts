@@ -93,3 +93,20 @@ const JOUR_PARIS = new Intl.DateTimeFormat("en-CA", {
 export function jourParis(date: Date): string {
 	return JOUR_PARIS.format(date);
 }
+
+const JOUR_HEURE_PARIS = new Intl.DateTimeFormat("fr-FR", {
+	timeZone: "Europe/Paris",
+	day: "2-digit",
+	month: "2-digit",
+	hour: "2-digit",
+	minute: "2-digit",
+	hourCycle: "h23",
+});
+
+/** "13/12 à 10h01" : jour/mois et heure de Paris d'un instant réel (ex. un
+ * horodatage de build ISO en UTC). À ne pas confondre avec lireDateParis(),
+ * qui relit une heure SAISIE à plat. */
+export function jourHeureParis(date: Date): string {
+	const p = Object.fromEntries(JOUR_HEURE_PARIS.formatToParts(date).map((part) => [part.type, part.value]));
+	return `${p.day}/${p.month} à ${p.hour}h${p.minute}`;
+}

@@ -82,6 +82,28 @@ Priorités : 1) image/notoriété, 2) infos pratiques, 3) recrutement,
 ## Accessibilité
 WCAG AA, texte >= 16px, cibles tactiles >= 44px, navigation clavier.
 
+## Données FFHandball (classements de poule)
+- `scripts/import-stats-ffhandball.mjs` (lancé par `prebuild`) garde le JSON
+  brut complet de chaque poule dans `src/content/stats-brutes-ffhandball/`
+  et génère `src/content/statistiques-poules/<pouleId>.md`.
+- Frontmatter : `classement` = lignes du HBI seulement (ext_structureId
+  3577, utilisé ailleurs, ne pas modifier) ; `classementComplet` = TOUTES
+  les équipes de la poule triées par place (place, equipe, estHbi,
+  equipeNumero si HBI, point, joue, gagne, nul, perdu, butPlus, butMoins,
+  diff, forme ["V","N","D"]). Construit par `scripts/classement-complet.mjs`
+  à partir des bruts, sans requête supplémentaire ; pas de logo de club.
+- Schéma tolérant (`listeTolerante`) : donnée absente ou mal formée =
+  tableau non affiché, jamais d'échec de build.
+- `src/lib/classements.ts` > `getClassementsEquipe()` : poules de la saison
+  en cours d'une équipe, via `calendriers[].statistiquesUrl` (pouleId =
+  /poule-(\d+)/), dédoublonnées (Seniors M : 1 tableau, 2 lignes HBI ;
+  U15 M : 2 tableaux titrés du `libelle` du calendrier ; sans
+  statistiquesUrl : rien).
+- `src/components/resultats/ClassementPoule.astro` : `<details>` affiché
+  par `ResultatsEquipe.astro` juste avant la liste des matchs de la saison
+  en cours. Mobile < 420 px : seulement Pl./Équipe/J/Pts. Pastilles de
+  forme colorées via tokens.css uniquement.
+
 ## Style
 - Français pour le contenu, anglais pour le code
 - Composants petits et réutilisables
