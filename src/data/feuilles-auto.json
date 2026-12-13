@@ -59,7 +59,7 @@
 			"adversaire": "HANDBALL CLUB ORANGE 2",
 			"equipeSlug": "u11-mixtes",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u11-mixte-32336/poule-196084/rencontre-2716925/",
-			"derniereTentative": "2026-12-13T13:16:24.981Z",
+			"derniereTentative": "2026-12-13T18:43:54.269Z",
 			"code": "WAGWDPM",
 			"statut": "attente_score"
 		},
@@ -487,6 +487,17 @@
 			"scoreVuLe": "2026-12-06T02:08:51.989Z",
 			"statut": "importee"
 		},
+		"3017886": {
+			"date": "2026-12-13T13:30:00.000Z",
+			"competition": "DIVISION 1 MASCULINS",
+			"adversaire": "BOLLENE HANDBALL CLUB",
+			"equipeSlug": "seniors-masculins",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/division-1-masculins-32649/poule-192119/rencontre-2670153/",
+			"derniereTentative": "2026-12-13T18:43:54.269Z",
+			"code": "WAGTINI",
+			"scoreVuLe": "2026-12-13T18:43:54.269Z",
+			"statut": "importee"
+		},
 		"3042002": {
 			"date": "2026-10-10T16:00:00.000Z",
 			"competition": "U18 MASCULIN INTER DEP",
@@ -614,6 +625,17 @@
 			"derniereTentative": "2026-12-06T02:08:51.989Z",
 			"code": "WAGWDNK",
 			"scoreVuLe": "2026-12-06T02:08:51.989Z",
+			"statut": "importee"
+		},
+		"3043221": {
+			"date": "2026-12-13T14:00:00.000Z",
+			"competition": "U17 FEMININES INTER DEP POULE 1",
+			"adversaire": "HANDBALL CLUB VEDENAIS",
+			"equipeSlug": "u17-feminines",
+			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u17-feminines-inter-dep-poule-1-33205/poule-196082/rencontre-2716875/",
+			"derniereTentative": "2026-12-13T18:43:54.269Z",
+			"code": "WAHBIFM",
+			"scoreVuLe": "2026-12-13T18:43:54.269Z",
 			"statut": "importee"
 		},
 		"3043253": {
@@ -759,7 +781,7 @@
 			"adversaire": "HANDBALL CLUB VALREAS",
 			"equipeSlug": "u15-feminines",
 			"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-feminines-inter-dep-poule-1-33207/poule-196377/rencontre-2720689/",
-			"derniereTentative": "2026-12-13T13:16:24.981Z",
+			"derniereTentative": "2026-12-13T18:43:54.269Z",
 			"code": "WAGWJJI",
 			"statut": "attente_score"
 		},
