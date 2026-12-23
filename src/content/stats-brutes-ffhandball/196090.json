@@ -1,6 +1,6 @@
 {
 	"url": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/u15-masculins-inter-dep-1-2-33206/poule-196090/classements/",
-	"fetchedAt": "2026-12-22T10:57:36.087Z",
+	"fetchedAt": "2026-12-23T11:06:30.255Z",
 	"classement": [
 		{
 			"id": "10621249",
@@ -210,8 +210,8 @@
 		},
 		{
 			"individuId": "2798611",
-			"matchCount": "1",
-			"totalButs": "2",
+			"matchCount": "2",
+			"totalButs": "3",
 			"totalArrets": "0",
 			"nom": "SANCHEZ",
 			"prenom": "MAEL",
@@ -287,8 +287,8 @@
 		},
 		{
 			"individuId": "3017484",
-			"matchCount": "6",
-			"totalButs": "7",
+			"matchCount": "7",
+			"totalButs": "12",
 			"totalArrets": "0",
 			"nom": "GENINI SOYSAL",
 			"prenom": "AYDEN",
@@ -408,8 +408,8 @@
 		},
 		{
 			"individuId": "3271601",
-			"matchCount": "6",
-			"totalButs": "32",
+			"matchCount": "7",
+			"totalButs": "33",
 			"totalArrets": "0",
 			"nom": "MASSADOR",
 			"prenom": "THEO",
@@ -496,9 +496,9 @@
 		},
 		{
 			"individuId": "3338308",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "0",
-			"totalArrets": "106",
+			"totalArrets": "112",
 			"nom": "NEUVILLER",
 			"prenom": "YOHAN",
 			"showEquipeLogo": "1",
@@ -584,8 +584,8 @@
 		},
 		{
 			"individuId": "3357736",
-			"matchCount": "4",
-			"totalButs": "8",
+			"matchCount": "5",
+			"totalButs": "14",
 			"totalArrets": "0",
 			"nom": "ALEXANDRE",
 			"prenom": "TIMEO",
@@ -595,7 +595,7 @@
 		},
 		{
 			"individuId": "3372782",
-			"matchCount": "4",
+			"matchCount": "5",
 			"totalButs": "0",
 			"totalArrets": "0",
 			"nom": "BARTHOU",
@@ -628,8 +628,8 @@
 		},
 		{
 			"individuId": "3387525",
-			"matchCount": "5",
-			"totalButs": "42",
+			"matchCount": "6",
+			"totalButs": "46",
 			"totalArrets": "0",
 			"nom": "TOUZANI",
 			"prenom": "NAHIL",
@@ -782,8 +782,8 @@
 		},
 		{
 			"individuId": "3517054",
-			"matchCount": "4",
-			"totalButs": "22",
+			"matchCount": "5",
+			"totalButs": "28",
 			"totalArrets": "0",
 			"nom": "PRADAL",
 			"prenom": "THOMAS",
@@ -815,8 +815,8 @@
 		},
 		{
 			"individuId": "3525295",
-			"matchCount": "6",
-			"totalButs": "29",
+			"matchCount": "7",
+			"totalButs": "38",
 			"totalArrets": "0",
 			"nom": "BOUAYSS",
 			"prenom": "ZIYAD",
@@ -837,9 +837,9 @@
 		},
 		{
 			"individuId": "3528081",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "0",
-			"totalArrets": "73",
+			"totalArrets": "80",
 			"nom": "FERNANDEZ",
 			"prenom": "MATHIS",
 			"showEquipeLogo": "1",
@@ -936,7 +936,7 @@
 		},
 		{
 			"individuId": "3589702",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "8",
 			"totalArrets": "0",
 			"nom": "PLANTEVIN",
@@ -1178,8 +1178,8 @@
 		},
 		{
 			"individuId": "3934394",
-			"matchCount": "6",
-			"totalButs": "35",
+			"matchCount": "7",
+			"totalButs": "41",
 			"totalArrets": "0",
 			"nom": "PRETROT",
 			"prenom": "THOMAS",
@@ -1189,7 +1189,7 @@
 		},
 		{
 			"individuId": "3935510",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "1",
 			"totalArrets": "0",
 			"nom": "CORTES",
@@ -1222,8 +1222,8 @@
 		},
 		{
 			"individuId": "4038719",
-			"matchCount": "6",
-			"totalButs": "34",
+			"matchCount": "7",
+			"totalButs": "40",
 			"totalArrets": "0",
 			"nom": "FETAHU",
 			"prenom": "DIOR",
@@ -1266,7 +1266,7 @@
 		},
 		{
 			"individuId": "4125254",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "4",
 			"totalArrets": "0",
 			"nom": "BARRAK",
@@ -1277,8 +1277,8 @@
 		},
 		{
 			"individuId": "4130702",
-			"matchCount": "5",
-			"totalButs": "31",
+			"matchCount": "6",
+			"totalButs": "37",
 			"totalArrets": "0",
 			"nom": "GUYOT",
 			"prenom": "MEWEN",
@@ -1310,7 +1310,7 @@
 		},
 		{
 			"individuId": "4142798",
-			"matchCount": "4",
+			"matchCount": "5",
 			"totalButs": "1",
 			"totalArrets": "0",
 			"nom": "NODIN",
@@ -1321,8 +1321,8 @@
 		},
 		{
 			"individuId": "4154104",
-			"matchCount": "5",
-			"totalButs": "3",
+			"matchCount": "6",
+			"totalButs": "4",
 			"totalArrets": "0",
 			"nom": "BOULMEGHADER",
 			"prenom": "LIAM",
@@ -1376,7 +1376,7 @@
 		},
 		{
 			"individuId": "4287249",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "0",
 			"totalArrets": "0",
 			"nom": "EL KARKOUB",
@@ -1431,7 +1431,7 @@
 		},
 		{
 			"individuId": "4305528",
-			"matchCount": "5",
+			"matchCount": "6",
 			"totalButs": "4",
 			"totalArrets": "0",
 			"nom": "CHABRAN",
@@ -1453,7 +1453,7 @@
 		},
 		{
 			"individuId": "4313144",
-			"matchCount": "6",
+			"matchCount": "7",
 			"totalButs": "0",
 			"totalArrets": "0",
 			"nom": "GUIZIRIAN",
